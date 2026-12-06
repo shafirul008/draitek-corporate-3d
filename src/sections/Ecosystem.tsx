@@ -16,8 +16,17 @@ export function Ecosystem() {
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
-            <article key={p.id} data-reveal className="glass flex flex-col gap-5 rounded-3xl p-7">
-              <div className="flex items-center justify-between gap-3">
+            <article key={p.id} data-reveal className="glass flex flex-col gap-5 overflow-hidden rounded-3xl">
+              {p.image && (
+                <img
+                  src={p.image}
+                  alt={`${p.name} — ${p.tagline}`}
+                  className="h-48 w-full object-cover object-top"
+                  loading="lazy"
+                />
+              )}
+              <div className="flex flex-col gap-5 p-7 pt-0">
+              <div className={`flex items-center justify-between gap-3 ${p.image ? '' : 'pt-7'}`}>
                 <span className="text-xs tracking-widest text-slate-400 uppercase">{p.category}</span>
                 <span className="rounded-full border border-violet-400/40 bg-violet-500/10 px-3 py-1 text-xs text-violet-300">
                   {p.status}
@@ -52,6 +61,7 @@ export function Ecosystem() {
                   Visit {new URL(p.url).hostname} →
                 </a>
               )}
+              </div>
             </article>
           ))}
         </div>

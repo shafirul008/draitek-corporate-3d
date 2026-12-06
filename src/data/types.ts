@@ -32,6 +32,8 @@ export interface Product {
   category: string
   status: string
   highlights: string[]
+  /** Imej produk (pilihan) — laluan relatif dari public/ */
+  image?: string
   /** Langkah aliran (pilihan) — contoh: aliran 4 langkah AVIT */
   steps?: { title: string; description: string }[]
   url?: string

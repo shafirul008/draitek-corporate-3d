@@ -45,15 +45,18 @@ export const products: Product[] = [
     category: 'Travel technology',
     status: 'Available worldwide',
     description:
-      'The name combines “Terokai” (Malay for explore) with AI. Unlike apps that promote the same popular attractions, Troqai asks where you can go next — combining community-submitted photos, tips and recommendations with AI to surface hidden gems and unexpected places.',
+      'Discover places you didn\'t know existed. The name combines “Terokai” (Malay for explore) with AI. Troqai helps you discover hidden gems, plan smarter itineraries and enjoy exclusive deals — all in one app. Available on Google Play and the App Store worldwide.',
     highlights: [
-      'Surprise Place: let Troqai choose a new destination for you',
-      'Troqai Premium: AI-generated itinerary planning',
+      'Hidden Gems: discover unique places near you',
+      'Smart Itinerary: AI-powered plans made for you (Craft Your Perfect Day)',
+      'Surprise Place: let Troqai choose a new destination',
+      'Exclusive Deals: special offers from local merchants',
+      'Troqai Premium: personalised plans with itinerary usage tracking',
+      'Troqai Picks: top community picks near you',
       'Troqai Points: earn 50 points per referral, unlock premium at 1,000',
       'Merchant subscriptions with 5 km / 10 km / 20 km reach tiers',
-      'Available on Google Play & Apple App Store worldwide',
-      'Multilingual support across countries',
     ],
+    image: './images/troqai-promo.png',
     url: 'https://troqai.com',
   },
   {
@@ -63,11 +66,14 @@ export const products: Product[] = [
     category: 'AI assistant',
     status: 'Coming soon',
     description:
-      'An AI-powered personal helper that plans, reminds and assists — bringing the intelligence of the Draitek core into everyday life.',
+      'An AI-powered personal helper built around community and high security. Plans, reminds and assists — bringing the intelligence of the Draitek core into everyday life with a focus on trusted, secure interactions.',
     highlights: [
+      'Community-driven features & social connections',
+      'High-security architecture for personal data',
       'Personal planning & reminders',
       'Context-aware suggestions',
       'Connected to the Troqai discovery engine',
     ],
+    image: './images/troqai-helper-mascot.jpg',
   },
 ]
