@@ -12,6 +12,8 @@ export const company = {
   legalName: 'Draitek International Sdn Bhd',
   registrationNo: '202501057626 (1659032-T)',
   tagline: 'Draitek — A Malaysian Technology Startup, Built for the World.',
+  founder: 'Ts. Shafirul Azmi Suhaimi',
+  founderTitle: 'MBOT Registered Professional Technologist — Art, Design & Multimedia Technology',
   intro:
     'We design the digital infrastructure behind trusted products, smarter journeys and connected businesses — from identity and data layers to the platforms people use every day.',
   country: 'Malaysia',
@@ -62,16 +64,15 @@ export const about = {
   eyebrow: 'About Draitek',
   title: 'Malaysian-built. Engineered for global scale.',
   paragraphs: [
-    'Draitek International Sdn Bhd is a Malaysian technology company building platforms for product authentication, travel discovery and everyday digital assistance.',
+    'Draitek International Sdn Bhd is a Malaysian technology startup founded by Ts. Shafirul Azmi Suhaimi. We build intelligent software platforms for product authentication, travel discovery and everyday digital assistance.',
     'Our team combines software engineering, cloud infrastructure and applied AI to turn complex problems into simple, trustworthy experiences for businesses and the people they serve.',
+    'From our base in Malaysia, we design technology for global scale — trusted by the Malaysian Board of Technologists (MBOT) and certified under Madani Digital Trade.',
   ],
-  // TODO: Gantikan dengan misi & visi rasmi syarikat
   mission:
     'To build trusted digital infrastructure that helps businesses protect their products, reach their customers and grow across borders.',
   vision: 'One connected ecosystem — from Malaysia, for the world.',
-  // TODO: Gantikan dengan angka sebenar (atau buang item yang tidak berkaitan)
   stats: [
-    { value: '3+', label: 'Platforms in development' },
+    { value: '3+', label: 'Platforms' },
     { value: '2025', label: 'Year founded' },
     { value: 'MY', label: 'Headquartered in Malaysia' },
   ] satisfies Stat[],

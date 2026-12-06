@@ -11,6 +11,7 @@ import { Technology } from './sections/Technology'
 import { Ecosystem } from './sections/Ecosystem'
 import { Vision } from './sections/Vision'
 import { About } from './sections/About'
+import { Press } from './sections/Press'
 import { Contact } from './sections/Contact'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -54,6 +55,7 @@ export default function App() {
           <Vision />
         </ScrollStory>
         <About />
+        <Press />
         <Contact />
       </main>
       <Footer />
