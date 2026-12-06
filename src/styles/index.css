@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+/* ------------------------------------------------------------
+ * TEMA WARNA DRAITEK — ubah warna di sini, ia digunakan di seluruh website.
+ * Contoh kelas Tailwind: bg-navy-950, text-electric-400, border-violet-500
+ * ------------------------------------------------------------ */
+@theme {
+  --color-navy-950: #030816;
+  --color-navy-900: #060e24;
+  --color-navy-800: #0a1734;
+  --color-navy-700: #10224a;
+  --color-navy-600: #1a3266;
+
+  --color-electric-200: #b3e4ff;
+  --color-electric-300: #7fd0ff;
+  --color-electric-400: #3ab8ff;
+  --color-electric-500: #1497f5;
+  --color-electric-600: #0b74d1;
+
+  --color-violet-300: #b9a8ff;
+  --color-violet-400: #9a85ff;
+  --color-violet-500: #7c5cff;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-navy-950);
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-navy-950 font-sans text-slate-300 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-white;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-electric-400) 40%, transparent);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-electric-400);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.3em] text-electric-300 uppercase;
+  }
+  .glass {
+    @apply border border-white/10 bg-navy-900/55 backdrop-blur-xl;
+    box-shadow: 0 0 0 1px rgb(58 184 255 / 0.04), 0 30px 80px -40px rgb(3 8 22 / 0.9);
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, #fff 10%, var(--color-electric-300) 55%, var(--color-violet-300) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-electric-400 px-6 py-3 text-sm font-semibold text-navy-950 transition hover:bg-electric-300;
+    box-shadow: 0 0 40px -8px var(--color-electric-400);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-electric-400/60 hover:bg-white/5;
+  }
+}
