@@ -31,6 +31,7 @@ export const products: Product[] = [
       'Multi-tenant dashboard with role-based views for brands & partners',
       'API integration with ERP / CRM / WMS systems',
     ],
+    image: './images/avit-hero.svg',
     steps: [
       { title: 'Create', description: 'A unique AVIT token is generated and applied to each product.' },
       { title: 'Scan', description: 'Customers scan the token with any smartphone camera.' },

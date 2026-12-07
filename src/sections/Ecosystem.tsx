@@ -21,7 +21,7 @@ export function Ecosystem() {
                 <img
                   src={p.image}
                   alt={`${p.name} — ${p.tagline}`}
-                  className="h-48 w-full object-cover object-top"
+                  className="h-36 w-full object-cover object-top"
                   loading="lazy"
                 />
               )}
