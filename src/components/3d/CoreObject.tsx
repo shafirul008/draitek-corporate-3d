@@ -169,11 +169,11 @@ export function CoreObject({ reducedMotion = false }: { reducedMotion?: boolean 
             <octahedronGeometry args={[0.5, 0]} />
             <meshBasicMaterial color={colors3d.electricSoft} wireframe transparent opacity={0.35} />
           </mesh>
-          <Html center position={[0, 0.9, 0]} style={{ pointerEvents: 'none' }}>
+          <Html center distanceFactor={5} occlude={false} position={[0, 0.9, 0]} style={{ pointerEvents: 'none', whiteSpace: 'nowrap' }}>
             <div
               ref={(el) => { labels.current[i] = el }}
               style={{ opacity: 0 }}
-              className="glass rounded-full px-3 py-1 text-[11px] whitespace-nowrap text-white"
+              className="glass rounded-full px-3 py-1 text-xs text-white"
             >
               <span className="font-semibold">{product.name}</span>
               <span className="text-electric-300"> · {product.tagline}</span>
