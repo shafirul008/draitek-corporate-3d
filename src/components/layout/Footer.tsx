@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { company, navLinks } from '../../data/company'
 import { Logo } from './Logo'
 
@@ -32,6 +33,10 @@ export function Footer() {
           <p className="text-xs text-slate-500">
             © {new Date().getFullYear()} {company.legalName} · {company.registrationNo}. All rights reserved.
           </p>
+          <nav className="flex gap-4 text-xs text-slate-500">
+            <Link to="/terms" className="hover:text-white transition">Terms of Service</Link>
+            <Link to="/privacy" className="hover:text-white transition">Privacy Policy</Link>
+          </nav>
         </div>
       </div>
     </footer>
