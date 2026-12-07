@@ -13,54 +13,75 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
-        scrolled || open ? 'border-b border-white/5 bg-navy-950/70 backdrop-blur-xl' : ''
-      }`}
-    >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 lg:px-10">
-        <Logo />
+  useEffect(() => {
+    if (open) document.body.style.overflow = 'hidden'
+    else document.body.style.overflow = ''
+    return () => { document.body.style.overflow = '' }
+  }, [open])
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm text-slate-300 transition hover:text-white">
-              {l.label}
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+          scrolled ? 'border-b border-white/5 bg-navy-950/70 backdrop-blur-xl' : ''
+        }`}
+      >
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 lg:px-10">
+          <Logo />
+          <div className="flex items-center gap-4">
+            <a href={hero.secondaryCta.href} className="btn-primary !px-5 !py-2 hidden sm:inline-flex">
+              {hero.secondaryCta.label}
             </a>
-          ))}
-          <a href={hero.secondaryCta.href} className="btn-primary !px-5 !py-2">
+            <button
+              type="button"
+              className="relative z-50 rounded-lg p-2 text-white"
+              aria-expanded={open}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+                {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Overlay */}
+      <div
+        className={`fixed inset-0 z-40 bg-navy-950/60 backdrop-blur-sm transition-opacity duration-300 ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        onClick={() => setOpen(false)}
+      />
+
+      {/* Slide-out nav panel from left */}
+      <nav
+        aria-label="Main navigation"
+        className={`fixed top-0 left-0 z-50 flex h-full w-72 flex-col gap-2 border-r border-white/10 bg-navy-950/95 px-8 pt-28 pb-12 backdrop-blur-xl transition-transform duration-300 ease-out ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {navLinks.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            onClick={() => setOpen(false)}
+            className="rounded-lg px-4 py-3 text-lg font-medium text-slate-200 transition hover:bg-white/5 hover:text-white"
+          >
+            {l.label}
+          </a>
+        ))}
+        <div className="mt-auto">
+          <a
+            href={hero.secondaryCta.href}
+            onClick={() => setOpen(false)}
+            className="btn-primary w-full text-center"
+          >
             {hero.secondaryCta.label}
           </a>
-        </nav>
-
-        <button
-          type="button"
-          className="rounded-lg p-2 text-white md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8">
-            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
-      </div>
-
-      {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="flex flex-col gap-1 px-6 pb-6 md:hidden">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-3 text-base text-slate-200 hover:bg-white/5"
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-      )}
-    </header>
+        </div>
+      </nav>
+    </>
   )
 }
