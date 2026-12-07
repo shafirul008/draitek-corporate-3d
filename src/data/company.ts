@@ -21,8 +21,8 @@ export const company = {
   contact: {
     email: 'partners@draitek.com',
     phone: '',
-    address: '65-2, Tingkat 2, Jalan Melati Utama 4, Taman Melati Utama, Setapak, 53100 Kuala Lumpur, Malaysia',
-    hours: 'Monday – Friday, 9:00 AM – 6:00 PM (MYT)',
+    address: 'Kuala Lumpur, Malaysia',
+    hours: '24 Hours Worldwide',
   },
 
   credentials: [
@@ -51,7 +51,7 @@ export const navLinks: NavLink[] = [
 ]
 
 export const hero = {
-  eyebrow: 'Draitek International · 2027',
+  eyebrow: 'Malaysia Digital (MD) Status Company',
   title: 'The core of a connected technology ecosystem.',
   subtitle: company.tagline,
   primaryCta: { label: 'Explore the ecosystem', href: '#ecosystem' },
