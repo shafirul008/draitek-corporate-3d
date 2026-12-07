@@ -10,7 +10,7 @@ export function Footer() {
           <Logo />
           <p className="max-w-sm text-sm text-slate-400">{company.tagline}</p>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-2 text-sm">
+        <nav aria-label="Footer" className="flex flex-wrap items-start gap-x-6 gap-y-2 text-sm md:justify-end">
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} className="text-slate-400 hover:text-white">
               {l.label}
@@ -35,7 +35,8 @@ export function Footer() {
           <img
             src="./images/malaysia-digital.png"
             alt="Malaysia Digital"
-            className="h-10 object-contain opacity-70"
+            className="h-12 object-contain"
+            style={{ filter: 'brightness(0) invert(1)', opacity: 0.8 }}
           />
         </div>
       </div>

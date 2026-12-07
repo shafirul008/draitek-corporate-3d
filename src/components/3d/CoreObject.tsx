@@ -109,7 +109,7 @@ export function CoreObject({ reducedMotion = false }: { reducedMotion?: boolean 
       linePositions.set([0, 0, 0, m.position.x, m.position.y, m.position.z], i * 6)
 
       const label = labels.current[i]
-      if (label) label.style.opacity = String(Math.max(0, (ecosystem - 0.6) / 0.4) * (1 - vision * 0.4))
+      if (label) label.style.opacity = String(Math.max(0, (ecosystem - 0.3) / 0.7) * (1 - vision * 0.4))
     })
     if (lines.current) {
       lines.current.geometry.attributes.position.needsUpdate = true
@@ -169,7 +169,7 @@ export function CoreObject({ reducedMotion = false }: { reducedMotion?: boolean 
             <octahedronGeometry args={[0.5, 0]} />
             <meshBasicMaterial color={colors3d.electricSoft} wireframe transparent opacity={0.35} />
           </mesh>
-          <Html center distanceFactor={9} position={[0, 0.85, 0]} zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+          <Html center distanceFactor={7} position={[0, 0.85, 0]} zIndexRange={[100, 50]} style={{ pointerEvents: 'none' }}>
             <div
               ref={(el) => { labels.current[i] = el }}
               style={{ opacity: 0 }}
