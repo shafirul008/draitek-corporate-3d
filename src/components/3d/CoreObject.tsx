@@ -32,6 +32,7 @@ export function CoreObject({ reducedMotion = false }: { reducedMotion?: boolean 
   const plates = useRef<(THREE.Group | null)[]>([])
   const plateMats = useRef<(THREE.MeshPhysicalMaterial | null)[]>([])
   const modules = useRef<(THREE.Group | null)[]>([])
+  const labelGroups = useRef<(THREE.Group | null)[]>([])
   const labels = useRef<(HTMLDivElement | null)[]>([])
   const lines = useRef<THREE.LineSegments>(null)
   const smoothed = useRef(0)
@@ -108,6 +109,12 @@ export function CoreObject({ reducedMotion = false }: { reducedMotion?: boolean 
 
       linePositions.set([0, 0, 0, m.position.x, m.position.y, m.position.z], i * 6)
 
+      const lg = labelGroups.current[i]
+      if (lg) {
+        lg.position.copy(m.position)
+        lg.position.y += 0.9 * Math.max(0.0001, ecosystem)
+        lg.scale.setScalar(1)
+      }
       const label = labels.current[i]
       if (label) label.style.opacity = String(Math.max(0, (ecosystem - 0.3) / 0.7) * (1 - vision * 0.4))
     })
@@ -169,7 +176,13 @@ export function CoreObject({ reducedMotion = false }: { reducedMotion?: boolean 
             <octahedronGeometry args={[0.5, 0]} />
             <meshBasicMaterial color={colors3d.electricSoft} wireframe transparent opacity={0.35} />
           </mesh>
-          <Html center distanceFactor={5} occlude={false} position={[0, 0.9, 0]} style={{ pointerEvents: 'none', whiteSpace: 'nowrap' }}>
+        </group>
+      ))}
+
+      {/* Label produk — berasingan daripada modul supaya putaran cube tidak sembunyikan label */}
+      {products.map((product, i) => (
+        <group key={`label-${product.id}`} ref={(el) => { labelGroups.current[i] = el }}>
+          <Html center distanceFactor={6} style={{ pointerEvents: 'none', whiteSpace: 'nowrap' }}>
             <div
               ref={(el) => { labels.current[i] = el }}
               style={{ opacity: 0 }}
