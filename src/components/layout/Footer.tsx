@@ -32,12 +32,6 @@ export function Footer() {
           <p className="text-xs text-slate-500">
             © {new Date().getFullYear()} {company.legalName} · {company.registrationNo}. All rights reserved.
           </p>
-          <img
-            src="./images/malaysia-digital.png"
-            alt="Malaysia Digital"
-            className="h-12 object-contain"
-            style={{ filter: 'brightness(0) invert(1)', opacity: 0.8 }}
-          />
         </div>
       </div>
     </footer>

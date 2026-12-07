@@ -16,6 +16,22 @@ export const ecosystemSection = {
 
 export const products: Product[] = [
   {
+    id: 'draitek-core',
+    name: 'Draitek',
+    tagline: 'Technology Core',
+    category: 'Digital infrastructure',
+    status: 'Active',
+    description:
+      'The central technology foundation powering every Draitek product. A unified platform layer that provides shared identity, security, analytics and integration services across the entire ecosystem — from anti-counterfeit authentication to hyper-local services.',
+    highlights: [
+      'Unified identity & authentication layer',
+      'Shared analytics & real-time dashboards',
+      'API gateway connecting all Draitek platforms',
+      'Cloud-native infrastructure built for scale',
+      'Modular architecture — add new products without rebuilding',
+    ],
+  },
+  {
     id: 'avit',
     name: 'AVIT',
     tagline: 'Adaptive Visual Identity Token',
