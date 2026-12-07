@@ -18,11 +18,10 @@ export const company = {
     'We design the digital infrastructure behind trusted products, smarter journeys and connected businesses — from identity and data layers to the platforms people use every day.',
   country: 'Malaysia',
 
-  // TODO: Isikan maklumat hubungan sebenar. Biarkan kosong ('') untuk sembunyikan.
   contact: {
-    email: '',
+    email: 'partners@draitek.com',
     phone: '',
-    address: '',
+    address: '65-2, Tingkat 2, Jalan Melati Utama 4, Taman Melati Utama, Setapak, 53100 Kuala Lumpur, Malaysia',
     hours: 'Monday – Friday, 9:00 AM – 6:00 PM (MYT)',
   },
 
