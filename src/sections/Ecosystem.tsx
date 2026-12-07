@@ -56,6 +56,20 @@ export function Ecosystem() {
                   ))}
                 </ol>
               )}
+              {(p.playStoreUrl || p.appStoreUrl) && (
+                <div className="flex flex-wrap gap-3 border-t border-white/10 pt-5">
+                  {p.playStoreUrl && (
+                    <a href={p.playStoreUrl} target="_blank" rel="noreferrer" className="transition hover:opacity-80">
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" className="h-10" />
+                    </a>
+                  )}
+                  {p.appStoreUrl && (
+                    <a href={p.appStoreUrl} target="_blank" rel="noreferrer" className="transition hover:opacity-80">
+                      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" className="h-10" />
+                    </a>
+                  )}
+                </div>
+              )}
               {p.url && (
                 <a href={p.url} target="_blank" rel="noreferrer" className="mt-auto text-sm font-semibold text-electric-300 hover:text-white">
                   Visit {new URL(p.url).hostname} →

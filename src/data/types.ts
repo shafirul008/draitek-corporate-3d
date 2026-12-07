@@ -37,6 +37,8 @@ export interface Product {
   /** Langkah aliran (pilihan) — contoh: aliran 4 langkah AVIT */
   steps?: { title: string; description: string }[]
   url?: string
+  playStoreUrl?: string
+  appStoreUrl?: string
 }
 
 export interface Stat {

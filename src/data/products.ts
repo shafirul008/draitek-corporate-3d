@@ -58,6 +58,8 @@ export const products: Product[] = [
     ],
     image: './images/troqai-promo.png',
     url: 'https://troqai.com',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.draitek.troqai&hl=en',
+    appStoreUrl: 'https://apps.apple.com/my/app/troqai-smart-place-discovery/id6790469925?l=ms',
   },
   {
     id: 'troqai-helper',
