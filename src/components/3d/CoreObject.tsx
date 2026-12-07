@@ -94,7 +94,7 @@ export function CoreObject({ reducedMotion = false }: { reducedMotion?: boolean 
 
     // Modul produk + garisan sambungan
     const n = products.length
-    const radius = (isMobile ? 2.4 : 3.2) * lerp(1, 1.1, vision)
+    const radius = (isMobile ? 2.0 : 2.6) * lerp(1, 1.1, vision)
     products.forEach((_, i) => {
       const m = modules.current[i]
       if (!m) return
@@ -169,11 +169,11 @@ export function CoreObject({ reducedMotion = false }: { reducedMotion?: boolean 
             <octahedronGeometry args={[0.5, 0]} />
             <meshBasicMaterial color={colors3d.electricSoft} wireframe transparent opacity={0.35} />
           </mesh>
-          <Html center distanceFactor={7} position={[0, 0.85, 0]} zIndexRange={[100, 50]} style={{ pointerEvents: 'none' }}>
+          <Html center position={[0, 0.9, 0]} style={{ pointerEvents: 'none' }}>
             <div
               ref={(el) => { labels.current[i] = el }}
               style={{ opacity: 0 }}
-              className="glass rounded-full px-3 py-1 text-xs whitespace-nowrap text-white"
+              className="glass rounded-full px-3 py-1 text-[11px] whitespace-nowrap text-white"
             >
               <span className="font-semibold">{product.name}</span>
               <span className="text-electric-300"> · {product.tagline}</span>
