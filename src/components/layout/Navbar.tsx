@@ -55,28 +55,30 @@ export function Navbar() {
         onClick={() => setOpen(false)}
       />
 
-      {/* Slide-out nav panel from left */}
+      {/* Slide-down nav panel from top */}
       <nav
         aria-label="Main navigation"
-        className={`fixed top-0 left-0 z-50 flex h-full w-72 flex-col gap-2 border-r border-white/10 bg-navy-950/95 px-8 pt-28 pb-12 backdrop-blur-xl transition-transform duration-300 ease-out ${
-          open ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-x-0 top-0 z-45 border-b border-white/10 bg-navy-950/95 px-6 pt-20 pb-8 backdrop-blur-xl transition-transform duration-300 ease-out lg:px-10 ${
+          open ? 'translate-y-0' : '-translate-y-full'
         }`}
       >
-        {navLinks.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            onClick={() => setOpen(false)}
-            className="rounded-lg px-4 py-3 text-lg font-medium text-slate-200 transition hover:bg-white/5 hover:text-white"
-          >
-            {l.label}
-          </a>
-        ))}
-        <div className="mt-auto">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 sm:grid-cols-3">
+          {navLinks.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-4 py-3 text-lg font-medium text-slate-200 transition hover:bg-white/5 hover:text-white"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+        <div className="mx-auto mt-6 max-w-7xl">
           <a
             href={hero.secondaryCta.href}
             onClick={() => setOpen(false)}
-            className="btn-primary w-full text-center"
+            className="btn-primary inline-flex"
           >
             {hero.secondaryCta.label}
           </a>
