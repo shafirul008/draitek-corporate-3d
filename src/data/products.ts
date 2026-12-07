@@ -80,4 +80,22 @@ export const products: Product[] = [
     ],
     image: './images/troqai-helper-mascot.jpg',
   },
+  {
+    id: 'custom-dev',
+    name: 'Draitek',
+    tagline: 'Custom Development',
+    category: 'Technology services',
+    status: 'Available',
+    description:
+      'We build websites, mobile apps, backend systems and digital platforms tailored to your business needs. From concept to launch, our team delivers production-ready solutions with clean architecture, modern tech stacks and ongoing support.',
+    highlights: [
+      'Website development — corporate, e-commerce, landing pages',
+      'Mobile app development — Android & iOS (native & cross-platform)',
+      'Backend & API engineering — scalable, secure, cloud-ready',
+      'IT consultancy & managed services',
+      'Software publishing & digital content distribution',
+      'Blockchain & emerging technology solutions',
+    ],
+    url: 'mailto:partners@draitek.com',
+  },
 ]

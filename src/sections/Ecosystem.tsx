@@ -71,8 +71,8 @@ export function Ecosystem() {
                 </div>
               )}
               {p.url && (
-                <a href={p.url} target="_blank" rel="noreferrer" className="mt-auto text-sm font-semibold text-electric-300 hover:text-white">
-                  Visit {new URL(p.url).hostname} →
+                <a href={p.url} target={p.url.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer" className="mt-auto text-sm font-semibold text-electric-300 hover:text-white">
+                  {p.url.startsWith('mailto:') ? 'Contact us →' : `Visit ${new URL(p.url).hostname} →`}
                 </a>
               )}
               </div>
